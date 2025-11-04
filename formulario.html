@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FZ250: Encuesta</title>
+
+    <style>
+        /* --- Configuración General --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        /* --- TEMA BLANCO, ROJO, GRIS --- */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+            color: #333;
+        }
+
+        /* --- Contenedor Principal --- */
+        .page-wrapper {
+            display: flex;
+            width: 100%;
+            max-width: 1400px;
+            min-height: 700px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        /* --- 1. Barra Lateral (Sidebar) --- */
+        .sidebar {
+            width: 260px;
+            background-color: #333;
+            color: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            padding: 2rem;
+            border-right: 3px solid #E60012;
+        }
+        
+        .sidebar-logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #E60012;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .sidebar-auth {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 2rem;
+        }
+        .auth-btn {
+            text-decoration: none;
+            color: #ffffff;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+            transition: all 0.2s ease;
+            border: 2px solid #555;
+        }
+        .btn-login {
+            background-color: transparent;
+        }
+        .btn-login:hover {
+            background-color: #555;
+        }
+        .welcome-message {
+            font-size: 16px;
+            font-weight: bold;
+            color: #ffffff;
+            text-align: center;
+            word-wrap: break-word;
+        }
+        .btn-logout {
+            color: #E60012;
+            border-color: #E60012;
+            margin-top: 10px;
+        }
+        .btn-logout:hover {
+            background-color: #E60012;
+            color: #ffffff;
+        }
+
+        /* Navegación (al fondo) */
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: auto;
+        }
+        .sidebar-nav a {
+            text-decoration: none;
+            color: #f0f0f0;
+            padding: 12px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+        .sidebar-nav a:hover {
+            background-color: #555;
+        }
+        /* La página activa (Formulario) */
+        .sidebar-nav a.nav-active {
+            background-color: #E60012;
+            color: #ffffff;
+        }
+
+        /* --- 2. Área de Contenido (Formulario) --- */
+        .content-area {
+            flex-grow: 1;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2.5rem;
+            gap: 20px;
+            overflow-y: auto;
+        }
+        .content-area h2 {
+            text-align: center;
+            color: #E60012;
+            font-size: 28px;
+        }
+        
+        /* Mensaje de éxito */
+        .success-message {
+            color: #333;
+            background-color: #fceded;
+            border: 1px solid #E60012;
+            padding: 20px;
+            border-radius: 5px;
+            text-align: center;
+            width: 100%;
+            max-width: 600px;
+            display: none;
+        }
+        .success-message h3 { margin-bottom: 10px; }
+        .success-message a {
+            background-color: #E60012;
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.2s ease;
+            margin-top: 15px;
+            display: inline-block;
+        }
+        .success-message a:hover { background-color: #c00; }
+
+        .compra-form {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        .form-group label { font-weight: bold; color: #555; }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 12px 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #E60012;
+            box-shadow: 0 0 0 2px rgba(230,0,18,0.2);
+        }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        .form-group-options { display: flex; flex-direction: column; gap: 10px; }
+        .form-group-options .option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #f9f9f9;
+            padding: 12px;
+            border-radius: 5px;
+            border: 1px solid #eee;
+        }
+        .form-group-options input[type="radio"],
+        .form-group-options input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #E60012;
+        }
+        .compra-button {
+            background-color: #E60012;
+            color: #ffffff;
+            border: none;
+            padding: 14px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            margin-top: 15px;
+        }
+        .compra-button:hover { background-color: #c00; }
+
+    </style>
+</head>
+<body>
+
+    <div class="page-wrapper">
+
+        <nav class="sidebar">
+            <div class="sidebar-logo">FZ250</div>
+            
+            <div class="sidebar-auth" id="auth-container">
+                </div>
+
+            <div class="sidebar-nav">
+                <a href="index.html" class="auth-btn btn-login">← Volver al Inicio</a>
+                <a href="formulario.html" class="nav-active">Formulario</a>
+            </div>
+        </nav>
+
+        <main class="content-area">
+
+            <h2>Encuesta de Usuario FZ250</h2>
+
+            <div id="success-message" class="success-message">
+                <h3>¡Gracias por tu opinión!</h3>
+                <p>Tus respuestas han sido enviadas y nos ayudarán a mejorar.</p>
+                <a href="index.html">Volver al Inicio</a>
+            </div>
+            
+            <form id="compra-form" class="compra-form">
+                
+                <div class="form-group">
+                    <label>1. ¿Cómo calificarías la seguridad (ABS) de la FZ250?</label>
+                    <div class="form-group-options">
+                        <label class="option"><input type="radio" name="seguridad" value="5"> Excelente</label>
+                        <label class="option"><input type="radio" name="seguridad" value="4"> Buena</label>
+                        <label class="option"><input type="radio" name="seguridad" value="3"> Regular</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="uso-principal">2. ¿Cuál sería el uso principal para tu FZ250?</label>
+                    <select id="uso-principal" name="uso-principal" required>
+                        <option value="">Selecciona uno...</option>
+                        <option value="ciudad">Ciudad / Trabajo</option>
+                        <option value="ruta">Viajes / Rutas</option>
+                        <option value="mixto">Mixto (Ciudad y Ruta)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>3. ¿Qué te gusta más de la FZ250? (Marca varias)</label>
+                    <div class="form-group-options">
+                        <label class="option"><input type="checkbox" name="extra" value="motor"> Motor Blue Core</label>
+                        <label class="option"><input type="checkbox" name="extra" value="abs"> Frenos ABS</label>
+                        <label class="option"><input type="checkbox" name="extra" value="diseno"> Diseño robusto</label>
+                        <label class="option"><input type="checkbox" name="extra" value="consumo"> Consumo de combustible</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="comentarios">4. ¿Qué mejorarías o añadirías a esta página web?</label>
+                    <textarea id="comentarios" name="comentarios" placeholder="Escribe tus sugerencias aquí..."></textarea>
+                </div>
+                
+                <button type="submit" class="compra-button">Enviar Encuesta</button>
+                
+            </form>
+
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const userName = sessionStorage.getItem('userName');
+            const authContainer = document.getElementById('auth-container');
+            
+            if (userName) {
+                authContainer.innerHTML = `
+                    <span class="welcome-message">Hola, ${userName.trim()}</span>
+                    <a href="#" id="logout-btn" class="auth-btn btn-logout">Salir</a>
+                `;
+                document.getElementById('logout-btn').addEventListener('click', function(e) {
+                    e.preventDefault();
+                    sessionStorage.removeItem('userName');
+                    window.location.reload();
+                });
+            } else {
+                // Esta página (formulario) no necesita los botones de login/registro
+                authContainer.innerHTML = '';
+            }
+        });
+    </script>
+
+    <script>
+        document.getElementById('compra-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const form = document.getElementById('compra-form');
+            const successMessage = document.getElementById('success-message');
+            
+            successMessage.style.display = 'block';
+            form.style.display = 'none';
+            window.scrollTo(0, 0);
+        });
+    </script>
+</body>
+</html>
